@@ -110,15 +110,17 @@ const fmtDate = (iso) => { if (!iso) return "–"; const d = new Date(iso.length
  *  off  = outside the snow year entirely             → N/A */
 function status(d) {
   const s = snowOf(d);
-  const now = new Date(), m = now.getMonth() + 1, iso = now.toISOString().slice(0, 10);
+  // one clock for everything: the visitor's local date (mixing local month with the UTC date
+  // flipped December-opening resorts to "Season over" on Nov 30 evenings in the Americas)
+  const now = new Date(), m = now.getMonth() + 1;
+  const iso = `${now.getFullYear()}-${String(m).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
   if (d.tags.includes("indoor")) return { key: "indoor", live: false, label: "Indoor · snow all year" };
   if (!s) return { key: "nodata", live: false, label: "No snow data yet" };
   if (inSeason(d, m)) return { key: "in", live: true, label: "In season" };
   if (iso < s.seasonStart || iso > s.seasonEnd) return { key: "off", live: false, label: "Off-season" };
-  // within the snow year: has the ski season opened yet?
-  const start = new Date(s.seasonStart); let open = new Date(Date.UTC(start.getUTCFullYear(), d.season[0] - 1, 1));
-  if (open < start) open = new Date(Date.UTC(start.getUTCFullYear() + 1, d.season[0] - 1, 1));
-  return now < open
+  // within the snow year but outside the ski months: before they start (pre) or after they end (over)?
+  const pos = (x) => (x - +s.seasonStart.slice(5, 7) + 12) % 12; // months since the snow year began
+  return pos(m) < pos(d.season[0])
     ? { key: "pre", live: true, label: `Pre-season · opens ~${MONTHS[d.season[0] - 1]}` }
     : { key: "over", live: false, label: `Season over · ended ~${MONTHS[d.season[1] - 1]}` };
 }
