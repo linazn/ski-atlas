@@ -841,6 +841,7 @@ function renderDetail(id) {
     <div class="muted" style="font-size:13px">${esc(d.region)}, ${esc(d.country)}</div>
     <p class="pitch">${esc(d.pitch)}</p>
     ${d.advisory ? `<div class="callout warn"><b>⚠ Travel advisory.</b> ${esc(d.advisory)}</div>` : ""}
+    ${d.personal ? `<div class="callout"><b>A personal pick.</b> ${esc(d.personal)}</div>` : ""}
     ${d.tags.includes("indoor") ? `<div class="callout"><b>Indoor slope.</b> Real snow under a roof, kept below freezing all year. It's a novelty stop rather than a ski trip: a few short runs, rental gear included, and a fun way to ski somewhere hot.</div>` : d.tags.includes("novelty") ? `<div class="callout"><b>Go for the place.</b> The location is the draw more than the skiing: expect a small area, a short or unreliable season, and weather that can cancel plans. Have a non-ski backup and treat good snow as a bonus.</div>` : ""}
     <div class="actions">
       <button class="btn primary" id="addCmp" ${inCmp || state.compare.length >= 6 ? "disabled" : ""}>${inCmp ? "In compare ✓" : "+ Compare"}</button>
@@ -957,6 +958,7 @@ function openStory(id, push = true) {
     <p class="pitch">${esc(d.pitch)}</p>
     ${st.draft ? `<div class="callout"><b>Draft.</b> Not reviewed yet, and hidden on the live site.</div>` : ""}
     ${d.advisory ? `<div class="callout warn"><b>⚠ Travel advisory.</b> ${esc(d.advisory)}</div>` : ""}
+    ${d.personal ? `<div class="callout"><b>A personal pick.</b> ${esc(d.personal)}</div>` : ""}
     ${st.photos?.length ? photoFig(st.photos[0], "hero") : ""}
     <h3>The skiing</h3>${richText(st.skiing)}
     ${st.photos?.length > 1 ? photoFig(st.photos[1]) : ""}
