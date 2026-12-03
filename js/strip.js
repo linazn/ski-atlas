@@ -50,7 +50,7 @@ export function wxSummary(wx, kind) {
   if (kind === "snow") rows.push([`${sw(SNOW)}Snow`, `<b>${r0(sum(past("snow")))} cm</b>`, `<b>${r0(sum(next("snow")))} cm</b>`]);
   rows.push([`${sw(kind === "snow" ? RAIN_ON_SNOW : RAIN, kind === "snow")}Rain`, rainCell(past("rain")), rainCell(next("rain"))]);
   if (kind !== "snow") { const dry = (a) => days(a, v => (v || 0) < 1); rows.push([`${sw(DRY, true)}Dry`, `<b>${dry(past("rain"))} days</b>`, `<b>${dry(next("rain"))} days</b>`]); }
-  return `<span class="h"></span><span class="h">Last 10 days</span><span class="h">Next 10 days <span class="muted">(forecast)</span></span>` +
+  return `<span class="h"></span><span class="h">Last 10 days</span><span class="h">From today <span class="muted">(10-day forecast)</span></span>` +
     rows.map(r => r.map((c, i) => `<span class="${i ? "" : "k"}">${c}</span>`).join("")).join("");
 }
 

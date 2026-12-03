@@ -657,11 +657,12 @@ function showWelcome() {
   if (state.welcomed || new URLSearchParams(location.search).has("nowelcome")) return;
   const el = $("#welcome");
   el.innerHTML = `
+    <button class="welcome-x" data-welcome="close" aria-label="Close and explore the map" title="Close and explore the map">×</button>
     <h2 id="welcomeTitle">Welcome to Wayward Ski</h2>
     <p>A map of ${Math.floor(DEST.length / 10) * 10}+ places to ski worldwide, from big resorts to fjords, huts and heli lodges, with this season's snow updated daily.</p>
     <div class="welcome-btns">
       <button class="primary" data-welcome="now">Where's good right now?</button>
-      <button data-welcome="explore">Explore beyond the usual</button>
+      <button data-welcome="explore">Explore beyond the usual<span>Hides the busiest, best-known places</span></button>
     </div>
     <p class="muted">Tap any dot for its card. Filters live in the side panel.</p>`;
   el.classList.remove("hidden");
@@ -672,6 +673,11 @@ function showWelcome() {
       state.colorBy = "snow"; state.colorByChosen = true; renderControls(); refresh();
       openSidebar();
       const sec = $("#wxChips").closest("section");
+      setTimeout(() => { sec.scrollIntoView({ behavior: "smooth", block: "start" }); sec.classList.add("flash"); setTimeout(() => sec.classList.remove("flash"), 2200); }, 250);
+    } else if (b.dataset.welcome === "explore") {
+      state.crowdMax = 3; renderControls(); refresh();
+      openSidebar();
+      const sec = $("#crowdMax").closest("section");
       setTimeout(() => { sec.scrollIntoView({ behavior: "smooth", block: "start" }); sec.classList.add("flash"); setTimeout(() => sec.classList.remove("flash"), 2200); }, 250);
     } else persist();
   };
@@ -1113,7 +1119,7 @@ async function boot() {
   document.addEventListener("pointerover", warmTally); document.addEventListener("focusin", warmTally);
   $("#modalClose").onclick = closeModal;
   $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") closeModal(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!$("#modal").classList.contains("hidden")) closeModal(); else if ($("#sidebar").classList.contains("open")) { $("#sidebar").classList.remove("open"); document.body.classList.remove("sb-open"); } hideTip(); } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!$("#welcome").classList.contains("hidden")) { $("#welcome [data-welcome=close]").click(); return; } if (!$("#modal").classList.contains("hidden")) closeModal(); else if ($("#sidebar").classList.contains("open")) { $("#sidebar").classList.remove("open"); document.body.classList.remove("sb-open"); } hideTip(); } });
   window.addEventListener("popstate", routeFromHash);
   window.addEventListener("hashchange", routeFromHash);
 }

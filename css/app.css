@@ -198,6 +198,10 @@ svg.chart .grid { stroke: var(--border); stroke-width: 1; }
 .welcome-btns button { padding: 10px 14px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-1); font: inherit; font-size: 14.5px; font-weight: 600; color: var(--text-primary); cursor: pointer; text-align: left; }
 .welcome-btns button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .welcome-btns button:hover { filter: brightness(.97); }
+.welcome-btns button span { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; color: var(--text-muted); }
+.welcome h2 { padding-right: 34px; }
+.welcome-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 50%; background: var(--surface-1); font-size: 21px; line-height: 1; color: var(--text-secondary); cursor: pointer; }
+.welcome-x:hover { color: var(--text-primary); border-color: var(--text-muted); }
 section.flash { animation: flash 2.2s ease-out; border-radius: 8px; }
 @keyframes flash { 0%, 40% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 0 0 3px transparent; } }
 

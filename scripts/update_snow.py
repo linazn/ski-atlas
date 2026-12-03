@@ -205,6 +205,10 @@ def build_entry(d, today, cur_daily, clim, fc):
         e["forecastAsOf"] = fc.get("asof")
         if fc.get("wx"):
             e["wx"] = fc["wx"]
+            # take "last 7 days" from the same feed as the strip, so the panel never shows
+            # e.g. 20 cm for 7 days next to 11 cm for the 10 days that contain them
+            t = fc["wx"]["today"]
+            e["last7"] = round(sum(fc["wx"]["snow"][t - 7:t]))
     if past and n:
         at = [p[1][min(n, len(p[1])) - 1] for p in past]
         normal = statistics.mean(at)
